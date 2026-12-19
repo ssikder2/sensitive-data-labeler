@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Label Lens - sensitive data labeling playground</title>
+  <meta name="description" content="Scan sample documents for sensitive data, label them, and simulate sharing policies.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <h1>Label Lens</h1>
+      <p class="tagline">Scan documents for sensitive data, label them with clear rules, and see which sharing actions are allowed.</p>
+      <p class="note">Inspired by problems in data protection and information governance. All data on this page is made up.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="panel">
+      <div class="panel-head">
+        <h2><span class="step">1</span> Discover &amp; classify</h2>
+        <button id="reset-button" class="secondary" type="button">Reset sample data</button>
+      </div>
+      <div class="workspace">
+        <nav id="doc-list" class="doc-list" aria-label="Documents"></nav>
+        <div>
+          <label for="doc-editor" class="field-label">Document text (editable)</label>
+          <textarea id="doc-editor" spellcheck="false"></textarea>
+        </div>
+        <div>
+          <div class="field-label">Findings <span id="current-label"></span></div>
+          <pre id="doc-preview" class="preview"></pre>
+          <h3>Why this label</h3>
+          <table id="reasons" class="table"></table>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2><span class="step">2</span> Protect: policy simulator</h2>
+      <div class="simulator">
+        <div>
+          <p id="decision-doc"></p>
+          <div id="decision-chips" class="chips"></div>
+          <label class="field-label" for="action-select">Action</label>
+          <select id="action-select"></select>
+          <label class="field-label" for="justification">Business justification (optional)</label>
+          <input id="justification" type="text" placeholder="e.g. Sending the signed contract to our auditor">
+          <button id="request-button" type="button">Request action</button>
+          <p id="request-result" class="result" aria-live="polite"></p>
+        </div>
+        <div>
+          <h3>Audit log <span class="small">matched values are masked</span></h3>
+          <ol id="audit-log" class="audit-log"></ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2><span class="step">3</span> Detectors</h2>
+      <p class="hint">Edit a pattern, label or minimum count and every document is re-labeled instantly.
+        The highest-sensitivity detector that reaches its minimum count decides the label.</p>
+      <div class="table-scroll"><table id="detector-table" class="table"></table></div>
+    </section>
+
+    <section class="panel">
+      <h2><span class="step">4</span> Sharing policies</h2>
+      <p class="hint">Choose what each policy does per label. Guardrails cannot be overridden by any edit.</p>
+      <div class="table-scroll"><table id="policy-table" class="table"></table></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2><span class="step">5</span> Tests</h2>
+        <button id="run-tests" type="button">Run tests</button>
+      </div>
+      <p class="hint">Positive, negative and invariant tests. Invariants run against your current edits.</p>
+      <p id="test-summary"></p>
+      <ul id="test-results" class="test-results"></ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a href="https://github.com/ssikder2/sensitive-data-labeler">Built by Shams Sikder with Claude Code</a>
+  </footer>
+
+  <!-- Plain scripts (not modules) so the page also works when opened from disk. Order matters. -->
+  <script src="js/data.js"></script>
+  <script src="js/detectors.js"></script>
+  <script src="js/policy.js"></script>
+  <script src="js/audit.js"></script>
+  <script src="js/tests.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
